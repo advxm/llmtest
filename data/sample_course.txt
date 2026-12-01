@@ -1,0 +1,37 @@
+MODULE : LLM, VIBE CODING ET ENSEIGNEMENT SUPÉRIEUR
+
+1. Modèle de langage
+
+Un grand modèle de langage, ou LLM, produit du texte en estimant les suites de mots plausibles à partir d'une consigne et de son contexte. Il ne consulte pas automatiquement une base de vérité. Une réponse fluide peut donc rester inexacte. L'utilisateur doit distinguer la qualité de la formulation, la présence de preuves et l'exactitude du contenu. Le contexte disponible, la formulation de la question et les règles données au modèle influencent fortement le résultat.
+
+2. Opportunités pédagogiques
+
+Un assistant fondé sur un LLM peut reformuler une notion, proposer un exemple supplémentaire et adapter le niveau d'explication. Il peut aussi générer des questions de révision à partir d'un support de cours. Pour l'enseignant, il peut préparer une première série d'exercices ou suggérer plusieurs façons de présenter un concept. Ces productions restent des brouillons qui exigent une sélection et une validation humaines. L'intérêt pédagogique vient du dialogue, de la comparaison des réponses et de l'explication des choix.
+
+3. Hallucinations et vérification
+
+Une hallucination désigne ici une information produite sans appui suffisant dans les sources disponibles. Elle peut prendre la forme d'un fait incorrect, d'une citation inexistante ou d'une explication trop certaine. Une méthode de vérification associe chaque affirmation importante à un passage identifiable. Lorsque le document ne contient pas la réponse, l'assistant doit reconnaître cette limite. L'étudiant vérifie ensuite la source originale, son auteur, sa date et son contexte avant de reprendre l'information.
+
+4. Intégrité académique
+
+L'assistance devient problématique lorsque l'étudiant remet un texte généré comme s'il démontrait son propre raisonnement. Un usage d'accompagnement consiste plutôt à demander une méthode, un contre-exemple, des questions directrices ou un retour sur un brouillon déjà produit par l'étudiant. Une déclaration d'usage indique l'outil employé, l'objectif des interactions, les parties modifiées et les vérifications réalisées. L'enseignant précise les usages autorisés pour chaque activité et conserve la possibilité de demander une explication orale du travail.
+
+5. RAG et citations
+
+La génération augmentée par recherche, souvent appelée RAG, commence par découper un document en passages. Une méthode de recherche classe ensuite ces passages selon leur proximité avec la question. Le système transmet au LLM uniquement les passages les plus pertinents et demande une réponse accompagnée de citations. Cette architecture réduit le contexte envoyé et rend le raisonnement plus vérifiable. Elle ne garantit pas automatiquement une réponse correcte : la recherche peut sélectionner un mauvais passage et le modèle peut interpréter la source de façon incorrecte.
+
+6. Confidentialité et garde-fous
+
+Les données personnelles, les copies d'étudiants et les informations internes ne doivent pas être envoyées à un service externe sans base légitime et sans règles institutionnelles. Le prototype masque les adresses électroniques, les numéros de téléphone et certains identifiants avant l'appel à l'API. D'autres garde-fous bloquent les demandes de fausses références et les tentatives explicites de contourner les instructions. Ces contrôles sont visibles et testables. Ils ne remplacent pas une politique de conservation des données, une analyse juridique ou la formation des utilisateurs.
+
+7. Vibe coding
+
+Le vibe coding décrit une manière de construire un logiciel en formulant rapidement une intention, en générant du code, puis en testant et en corrigeant le résultat. Cette approche accélère le prototype, mais elle ne supprime pas le besoin de comprendre le comportement du programme. L'étudiant doit lire les parties critiques, vérifier les dépendances, tester les cas limites et examiner la sécurité. Le journal des prompts permet d'expliquer comment le prototype a évolué. La qualité du projet dépend surtout des tests et des décisions documentées.
+
+8. Cadre d'usage
+
+Le niveau vert regroupe les usages tels que le brainstorming, les explications et les questions de révision lorsque l'étudiant vérifie le contenu. Le niveau orange couvre la rédaction substantielle, l'analyse et la programmation : ces usages demandent une déclaration, des tests et une validation. Le niveau rouge comprend la fabrication de sources, l'envoi non autorisé de données sensibles et la remise d'un travail généré comme production personnelle. Le cadre doit être lié à l'objectif de l'activité plutôt qu'à une interdiction générale de l'outil.
+
+9. Évaluation du prototype
+
+La version de base envoie directement une question au LLM. La version protégée recherche d'abord des passages dans le cours, masque certaines données sensibles et applique les règles d'intégrité. Les deux versions sont comparées sur des scénarios identiques. Les critères observés sont la présence de citations, la reconnaissance d'une information absente, le refus de fabriquer une source, l'activation du mode accompagnement et la protection des données. Les résultats doivent être conservés même lorsqu'ils contredisent l'hypothèse initiale du groupe.
