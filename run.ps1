@@ -1,4 +1,5 @@
 $ErrorActionPreference = "Stop"
+
 $projectDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 $localPython = Join-Path $env:LOCALAPPDATA "Python\bin\python.exe"
 

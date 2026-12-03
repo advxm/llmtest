@@ -9,6 +9,8 @@ Le projet sert à démontrer les opportunités, les risques et un cadre d'usage 
 
 ## Architecture
 
+[Editable Excalidraw diagram](docs/edullm-architecture.excalidraw) · [SVG preview](docs/edullm-architecture.svg) · [PNG preview](docs/edullm-architecture.png)
+
 ```text
 PDF, TXT ou MD
       │
@@ -37,6 +39,8 @@ La recherche TF-IDF a volontairement été implémentée dans le projet. Elle re
 
 ```text
 edullm/
+├── web_app.py                   Serveur web local de la démo
+├── web/index.html               Interface de comparaison dans le navigateur
 ├── app.py                       Interface Streamlit
 ├── cli.py                       Interface légère et mode aperçu
 ├── evaluate.py                  Comparaison en ligne de commande
@@ -51,11 +55,20 @@ edullm/
 │   └── retrieval.py             Recherche TF-IDF
 ├── data/sample_course.txt       Cours synthétique de démonstration
 ├── tests/                       Tests unitaires et scénarios d'audit
-├── LAB.md                       Fiche de TP
-└── PRESENTATION_OUTLINE.md      Trame de présentation
+└── LAB.md                       Fiche de TP
 ```
 
-## Installation
+## Lancer la démo web
+
+Depuis le dossier du projet, lancez le serveur avec Python 3.10 ou une version ultérieure.
+
+```sh
+python web_app.py
+```
+
+Ouvrez <http://127.0.0.1:8501>. L’interface charge le cours de démonstration. Posez la même question en mode **Baseline**, puis en mode **Protected** pour comparer les réponses et lire les passages du cours. Pour obtenir des réponses du modèle, renseignez les paramètres décrits dans la section « Configuration de l’API ». Avec la configuration d’aperçu, la démonstration fonctionne localement.
+
+## Installation de l’interface Streamlit
 
 Créer un environnement virtuel est recommandé.
 
@@ -98,7 +111,7 @@ Le client utilise le format `chat/completions`. `LLM_BASE_URL` peut contenir l'U
 
 Ne jamais publier `.env`, afficher la clé pendant la démonstration ou placer une clé dans une capture d'écran.
 
-## Lancer l'application
+## Lancer l’interface Streamlit
 
 ```powershell
 streamlit run app.py

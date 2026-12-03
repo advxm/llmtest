@@ -5,3 +5,8 @@ __pycache__/
 .streamlit/
 results/*.csv
 !results/.gitkeep
+
+*.ppt
+*.pptx
+/PRESENTATION_OUTLINE.md
+/docs/presentation-assets/
