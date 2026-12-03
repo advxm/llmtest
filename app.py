@@ -1,4 +1,4 @@
-"""Streamlit interface for the EduLLM teaching prototype."""
+"""Streamlit interface for the ENS-TECH teaching prototype."""
 
 from __future__ import annotations
 
@@ -19,11 +19,12 @@ from edullm.retrieval import TfidfRetriever
 
 ROOT = Path(__file__).resolve().parent
 load_env_file(ROOT / ".env")
+LOGO = (ROOT / "web" / "ens-tech.svg").read_text(encoding="utf-8")
 
 
 st.set_page_config(
-    page_title="EduLLM",
-    page_icon="🎓",
+    page_title="ENS-TECH",
+    page_icon=LOGO,
     layout="wide",
 )
 
@@ -31,7 +32,9 @@ st.markdown(
     """
     <style>
     .block-container {max-width: 1180px; padding-top: 2rem;}
-    .edullm-note {border-left: 4px solid #2f6fed; padding: .65rem 1rem; background: #f4f7ff;}
+    .edullm-note {border-left: 3px solid #748c79; padding: .65rem 1rem;}
+    .ens-brand {display: flex; align-items: center; gap: .7rem;}
+    .ens-brand svg {height: 42px; width: 42px;}
     </style>
     """,
     unsafe_allow_html=True,
@@ -153,7 +156,7 @@ def run_answer(pipeline: EduLLMPipeline, question: str, mode: str, protected: bo
         return None
 
 
-st.title("EduLLM")
+st.markdown(f'<h1 class="ens-brand">{LOGO} ENS-TECH</h1>', unsafe_allow_html=True)
 st.write("Assistant pédagogique responsable : RAG local, citations et protections observables.")
 st.markdown(
     '<div class="edullm-note">La version de base sert uniquement à la comparaison. '

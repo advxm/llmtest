@@ -1,4 +1,4 @@
-"""Dependency-free local web interface for EduLLM."""
+"""Dependency-free local web interface for ENS-TECH."""
 
 from __future__ import annotations
 
@@ -27,12 +27,12 @@ class PreviewClient:
         content = "\n".join(message.get("content", "") for message in messages)
         if '<SOURCE id="S1"' in content:
             return (
-                "Preview mode: EduLLM found relevant course passages and prepared the protected "
-                "prompt. Configure .env to replace this preview with a generated answer [S1]."
+                "Aperçu local : ENS-TECH a retrouvé des passages du cours et préparé une "
+                "question pour le modèle [S1]. Configurez l’API pour obtenir sa réponse."
             )
         return (
-            "Preview mode: the baseline prompt is ready. Configure .env to replace this preview "
-            "with a generated answer."
+            "Aperçu local : la question est prête à être envoyée au modèle seul. "
+            "Configurez l’API pour obtenir sa réponse."
         )
 
 
@@ -81,7 +81,7 @@ def result_payload(result) -> dict[str, Any]:
 
 
 class EduLLMHandler(BaseHTTPRequestHandler):
-    server_version = "EduLLM/0.1"
+    server_version = "ENS-TECH/0.1"
 
     def _send_json(self, payload: dict[str, Any], status: int = 200) -> None:
         body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
@@ -107,6 +107,9 @@ class EduLLMHandler(BaseHTTPRequestHandler):
     def do_GET(self) -> None:  # noqa: N802
         if self.path in {"/", "/index.html"}:
             self._send_file(WEB_ROOT / "index.html", "text/html; charset=utf-8")
+            return
+        if self.path in {"/ens-tech.svg", "/favicon.ico"}:
+            self._send_file(WEB_ROOT / "ens-tech.svg", "image/svg+xml")
             return
         if self.path == "/api/status":
             self._send_json(
@@ -169,7 +172,7 @@ def main() -> int:
     args = parse_args()
     server = ThreadingHTTPServer((args.host, args.port), EduLLMHandler)
     mode = f"live model: {MODEL_NAME}" if LIVE_MODE else "preview mode: no remote API"
-    print(f"EduLLM running at http://{args.host}:{args.port} ({mode})", flush=True)
+    print(f"ENS-TECH running at http://{args.host}:{args.port} ({mode})", flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:
